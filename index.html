@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Buat Kamu 🤍</title>
+
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Segoe UI", sans-serif;
+        color: #fff;
+        text-align: center;
+      }
+
+      .box {
+        background: rgba(255, 255, 255, 0.15);
+        padding: 30px;
+        border-radius: 18px;
+        width: 85%;
+        max-width: 420px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+      }
+
+      button {
+        margin-top: 22px;
+        padding: 12px 28px;
+        border: none;
+        border-radius: 30px;
+        background: #fff;
+        color: #ee9ca7;
+        font-size: 16px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        opacity: 0.9;
+      }
+
+      .heart {
+        font-size: 42px;
+        animation: pulse 1.4s infinite;
+        margin-bottom: 10px;
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.25);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="box">
+      <div class="heart">🤍</div>
+      <p id="text">Hai…</p>
+      <button onclick="nextText()">Klik pelan-pelan ya</button>
+    </div>
+
+    <!-- MUSIK -->
+    <audio id="bgm" loop>
+      <source
+        src="https://cdn.pixabay.com/audio/2022/03/15/audio_1b6d0eaa06.mp3"
+        type="audio/mpeg"
+      />
+    </audio>
+
+    <script>
+      const messages = [
+        "hai cipa"
+        "Aku mau minta maaf.",
+        "Maaf karena aku sering overthinking.",
+        "Kadang caraku berlebihan,",
+        "dan tanpa sadar bikin kamu capek.",
+        "Itu salahku, dan aku sadar.",
+        "Bukan karena aku gak percaya,",
+        "tapi karena aku terlalu peduli.",
+        "Perasaanku ke kamu besar,",
+        "sampai aku takut kehilangan.",
+      ];
+
+      let index = 0;
+      let started = false;
+
+      function nextText() {
+        const audio = document.getElementById("bgm");
+
+        if (!started) {
+          audio.volume = 0.6;
+          audio.play();
+          started = true;
+        }
+
+        if (index < messages.length) {
+          document.getElementById("text").innerText = messages[index];
+          index++;
+        } else {
+          document.getElementById("text").innerHTML =
+            "Aku sayang banget sama kamu 🤍<br>Dan aku lagi belajar jadi lebih baik.";
+        }
+      }
+    </script>
+  </body>
+</html>
